@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>りん　人妻の内緒日誌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #2d2926;
+      --muted: #766e68;
+      --border: #ebe4dc;
+      --accent: #d96b6b;
+      --accent-soft: #fdf0ef;
+      --accent-2: #5b7db1;
+      --accent-2-soft: #eef3fa;
+      --accent-3: #c78d4e;
+      --accent-3-soft: #fbf4ea;
+      --shadow: 0 8px 28px rgba(45, 41, 38, 0.06);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 107, 107, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 16%, rgba(199, 141, 78, 0.08), transparent 34%);
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* 上部：コンパクトなプロフィールヘッダー */
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 6px 18px rgba(45, 41, 38, 0.1);
+      background: #f5ebe4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar svg {
+      width: 46px;
+      height: 46px;
+      color: #b58d7a;
+    }
+
+    .name {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .handle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tagline {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    /* セクション見出し */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 4px 12px;
+    }
+
+    .section-header h2 {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .section-header span {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* 上部メイン：ファンクラブリンク3つ */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(45, 41, 38, 0.1);
+    }
+
+    .link-card.primary {
+      border-color: rgba(217, 107, 107, 0.4);
+    }
+
+    .link-card.primary:hover {
+      border-color: var(--accent);
+    }
+
+    .link-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+      overflow: hidden;
+    }
+
+    .link-icon.has-img {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px;
+    }
+
+    .link-icon.has-img.dark-bg {
+      background: #000000;
+      border-color: #000000;
+      padding: 4px;
+    }
+
+    .link-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .primary .link-icon {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .secondary .link-icon {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    .tertiary .link-icon {
+      background: var(--accent-3-soft);
+      color: var(--accent-3);
+    }
+
+    .link-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .primary .link-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .secondary .link-badge {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    .tertiary .link-badge {
+      background: var(--accent-3-soft);
+      color: var(--accent-3);
+    }
+
+    .link-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .link-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .link-arrow {
+      color: #b8aea6;
+      font-size: 18px;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(4px);
+      color: var(--text);
+    }
+
+    /* 下部：ブログ感覚で書けるプロフィールLPエリア */
+    .blog-article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .blog-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .blog-title {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .blog-article h3 {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 26px 0 10px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      line-height: 1.4;
+    }
+
+    .blog-article p {
+      font-size: 14.5px;
+      color: #3f3a36;
+      margin-bottom: 14px;
+    }
+
+    /* 写真を入れる枠（不要なら削除OK） */
+    .photo-box {
+      margin: 18px 0 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3e4dc 0%, #ebe5f2 100%);
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    /* 引用・ひとことハイライト */
+    .quote-box {
+      margin: 18px 0;
+      padding: 14px 16px;
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: #544d48;
+    }
+
+    /* プロフィール表（ブログの自己紹介欄風） */
+    .profile-list {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .profile-row {
+      display: flex;
+      gap: 12px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .profile-row dt {
+      width: 100px;
+      flex-shrink: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .profile-row dd {
+      flex: 1;
+      color: var(--text);
+    }
+
+    /* SNSアイコン & フッター */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .social-btn:hover {
+      color: var(--text);
+      border-color: #cfc5bc;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: #9e958e;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- ① コンパクトなヘッダー -->
+    <header class="hero">
+      <!-- アイコン画像を使う場合は <img src="icon.jpg" alt="アイコン" style="width:100%;height:100%;object-fit:cover;"> に差し替え -->
+      <div class="avatar" aria-label="プロフィール画像">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </div>
+      <h1 class="name">りん　人妻の内緒日誌</h1>
+    </header>
+
+    <!-- ② 上部：ファンクラブ・SNSリンク3つ -->
+    <div class="section-header">
+      <h2>リンク一覧</h2>
+      <span>LINKS</span>
+    </div>
+
+    <section class="links" aria-label="リンク一覧">
+      <!-- リンク 1: myfans -->
+      <a class="link-card primary" href="https://myfans.jp/rin_hentai" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon has-img">
+          <img src="assets/myfans.jpg" alt="myfans" />
+        </div>
+        <div class="link-content">
+          <span class="link-badge">myfans</span>
+          <div class="link-title">RINのファンクラブ</div>
+          <p class="link-desc">限定コンテンツ・オフショットなどはこちらからチェックできます。</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- リンク 2: fansly -->
+      <a class="link-card secondary" href="https://fansly.com/RIN_JAPAN/posts" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon has-img">
+          <img src="assets/fansly.png" alt="fansly" />
+        </div>
+        <div class="link-content">
+          <span class="link-badge">fansly</span>
+          <div class="link-title">RIN's Fanclub</div>
+          <p class="link-desc">Exclusive posts &amp; plans on fansly.</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- リンク 3: X -->
+      <a class="link-card tertiary" href="https://x.com/" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon has-img dark-bg">
+          <img src="assets/x.png" alt="X" />
+        </div>
+        <div class="link-content">
+          <span class="link-badge">SNS</span>
+          <div class="link-title">X</div>
+          <p class="link-desc">日常のつぶやきや最新のお知らせを投稿しています。</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <!-- ③ 下部：ブログ感覚で書けるプロフィール記事エリア -->
+    <article class="blog-article">
+      <div class="blog-meta">ABOUT ME / PROFILE</div>
+      <h2 class="blog-title">はじめまして。活動のことと、ファンクラブへの想い</h2>
+
+      <p>
+        ページを見に来てくださってありがとうございます。<br />
+        20代・人妻・子供なし、普段はパートに行く普通の主婦「りん」です。<br />
+        ここは、日記のように更新するブログではなく、「どんな人なのか」「どんな想いで始めたのか」をゆっくり読めるプロフィールページとして作りました。
+      </p>
+
+      <p>
+        夫とは仲がいいです。不満もありません。<br />
+        でも、ずっと置いてけぼりだった気持ちがあって、自分からこの世界に興味をもちました。<br />
+        話すのは苦手です。言葉に詰まったり、目をそらしたりします。<br />
+        そんな普通の人妻が、少しずつ素直になっていく記録を残しています。
+      </p>
+
+      <!-- 写真を入れる場合は <img src="photo.jpg" alt="" style="width:100%;border-radius:14px;"> に差し替え -->
+      <div class="photo-box">ここにメイン写真やバナー画像を配置できます</div>
+
+      <h3>普段やっていること</h3>
+      <p>
+        SNSでは日常を中心に投稿しています。
+      </p>
+
+      <h3>プロフィールまとめ</h3>
+      <dl class="profile-list">
+        <div class="profile-row">
+          <dt>名前</dt>
+          <dd>りん</dd>
+        </div>
+        <div class="profile-row">
+          <dt>活動内容</dt>
+          <dd>人妻の日誌（日常・本音・顔出し動画）</dd>
+        </div>
+        <div class="profile-row">
+          <dt>好きなもの</dt>
+          <dd>夕飯作り、カフェ、静かな時間</dd>
+        </div>
+        <div class="profile-row">
+          <dt>お問い合わせ</dt>
+          <dd>各SNSのDMよりご連絡ください</dd>
+        </div>
+      </dl>
+    </article>
+
+    <footer>
+      &copy; 2026 りん
+    </footer>
+  </main>
+</body>
+</html>
